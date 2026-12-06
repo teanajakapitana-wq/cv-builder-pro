@@ -1,0 +1,15 @@
+{
+  "name": "cv-builder-pro",
+  "version": "1.0.0",
+  "description": "CV Builder Pro — Studio pembuat CV ATS-friendly & eksekutif dengan skor ATS real-time, pencocok lowongan kerja, 4 template A4 vektor, dan multi-versi.",
+  "author": "Muhammad Ma'mun, S.Sos",
+  "license": "MIT",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/cv.test.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

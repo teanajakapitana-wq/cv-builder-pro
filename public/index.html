@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="id" data-studio-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CV Builder Pro — Studio CV ATS &amp; Eksekutif</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- TOP COMMAND BAR (Hidden on Print) -->
+  <header class="topbar no-print" role="banner">
+    <div class="brand-group">
+      <div class="brand-emblem" aria-hidden="true">CV</div>
+      <div>
+        <div class="brand-title-row">
+          <h1 class="brand-title">CV Builder <span class="brand-pro">PRO</span></h1>
+          <span id="save-indicator" class="save-pill" aria-live="polite">Tersimpan</span>
+        </div>
+        <p class="brand-sub">Studio A4 Vektor &amp; Audit ATS Real-Time · <span class="credit-inline">Developed by Muhammad Ma'mun, S.Sos</span></p>
+      </div>
+    </div>
+
+    <div class="version-bar">
+      <label class="sr-only" for="cv-select">Pilih Versi CV</label>
+      <select id="cv-select" class="tactile-select" title="Pilih versi CV tersimpan"></select>
+      <button type="button" id="btn-new-version" class="btn-tactile btn-sm" title="Duplikasi ke versi baru">+ Versi</button>
+      <button type="button" id="btn-delete-version" class="btn-tactile btn-sm btn-danger-ghost" title="Hapus versi ini">Hapus</button>
+
+      <div class="divider-v" aria-hidden="true"></div>
+
+      <label class="sr-only" for="preset-select">Muat Contoh Preset</label>
+      <select id="preset-select" class="tactile-select" title="Muat template data contoh">
+        <option value="">Muat Contoh CV…</option>
+        <option value="software_id">Preset: Full-Stack Engineer (ID)</option>
+        <option value="educator_id">Preset: Guru &amp; Operator Madrasah (ID)</option>
+        <option value="creator_en">Preset: Digital Growth &amp; Creator (EN)</option>
+        <option value="blank">Kanvas Kosong Baru</option>
+      </select>
+    </div>
+
+    <div class="action-bar">
+      <button type="button" id="btn-theme" class="btn-tactile btn-sm" title="Ganti tema meja kerja Gelap/Terang">Tema Studio</button>
+      <button type="button" id="btn-export-json" class="btn-tactile btn-sm" title="Unduh cadangan file .json">Backup JSON</button>
+      <label class="btn-tactile btn-sm file-btn-label" title="Impor file cadangan .json">
+        Impor JSON
+        <input type="file" id="input-import-json" accept="application/json,.json" hidden />
+      </label>
+      <button type="button" id="btn-copy-md" class="btn-tactile btn-sm" title="Salin CV dalam format Markdown">Salin MD</button>
+      <button type="button" id="btn-print-cv" class="btn-tactile btn-primary">
+        <span>Cetak / Simpan PDF (A4)</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- MOBILE / TABLET VIEWPORT SWITCHER (< 1024px) -->
+  <nav class="mobile-mode-bar no-print" aria-label="Mode Tampilan Layar Sempit">
+    <button type="button" class="mobile-mode-btn active" data-view-mode="editor">1. Edit Data CV</button>
+    <button type="button" class="mobile-mode-btn" data-view-mode="preview">2. Kertas A4 Live</button>
+    <button type="button" class="mobile-mode-btn" data-view-mode="ats">
+      3. Skor ATS <span id="mobile-ats-badge" class="mini-score-badge">0</span>
+    </button>
+  </nav>
+
+  <!-- MAIN WORKSPACE -->
+  <main class="studio-grid no-print" id="studio-main">
+    <!-- LEFT PANE: EDITOR & ATS DOCK -->
+    <section class="editor-dock" id="pane-editor" aria-label="Editor Data CV">
+      <!-- ATS LIVE METER STRIP -->
+      <div class="ats-strip" id="ats-summary-strip">
+        <div class="ats-dial-wrap">
+          <div class="ats-score-ring" id="ats-score-ring">
+            <span id="ats-score-num">0</span>
+          </div>
+          <div>
+            <div class="ats-grade-row">
+              <span class="ats-label-eyebrow">SKOR KESIAPAN ATS</span>
+              <span id="ats-grade-badge" class="ats-grade-pill">—</span>
+            </div>
+            <p id="ats-top-hint" class="ats-hint-text">Memeriksa kelengkapan struktur dan metrik…</p>
+          </div>
+        </div>
+        <button type="button" id="btn-jump-ats" class="btn-tactile btn-sm">Detail Audit</button>
+      </div>
+
+      <!-- EDITOR SECTION TABS -->
+      <div class="editor-tabs" role="tablist" aria-label="Bagian CV">
+        <button type="button" role="tab" aria-selected="true" class="ed-tab active" data-tab="basics">Profil</button>
+        <button type="button" role="tab" aria-selected="false" class="ed-tab" data-tab="experience">Pengalaman</button>
+        <button type="button" role="tab" aria-selected="false" class="ed-tab" data-tab="eduproj">Pendidikan &amp; Proyek</button>
+        <button type="button" role="tab" aria-selected="false" class="ed-tab" data-tab="skills">Skill &amp; Sertifikat</button>
+        <button type="button" role="tab" aria-selected="false" class="ed-tab" data-tab="ats">Audit ATS &amp; JD</button>
+      </div>
+
+      <!-- EDITOR PANELS -->
+      <div class="editor-body" id="editor-scroll">
+        <!-- TAB 1: BASICS -->
+        <div class="tab-panel active" id="panel-basics" role="tabpanel">
+          <div class="card-3d">
+            <div class="card-header-row">
+              <h2 class="section-heading">Judul Versi &amp; Identitas Utama</h2>
+            </div>
+            <div class="form-grid">
+              <div class="field-span-2">
+                <label class="field-label" for="f-cv-title">Nama Versi CV (Hanya untuk arsip Anda)</label>
+                <input id="f-cv-title" type="text" class="tactile-input" placeholder="Mis. CV Utama - Lamar BUMN / Tech" />
+              </div>
+              <div>
+                <label class="field-label" for="f-fullname">Nama Lengkap &amp; Gelar</label>
+                <input id="f-fullname" type="text" class="tactile-input" placeholder="Nama Lengkap" />
+              </div>
+              <div>
+                <label class="field-label" for="f-headline">Jabatan Target / Headline</label>
+                <input id="f-headline" type="text" class="tactile-input" placeholder="Mis. Full-Stack Developer" />
+              </div>
+              <div>
+                <label class="field-label" for="f-email">Email Profesional</label>
+                <input id="f-email" type="email" class="tactile-input" placeholder="nama@email.com" />
+              </div>
+              <div>
+                <label class="field-label" for="f-phone">No. Telepon / WhatsApp</label>
+                <input id="f-phone" type="text" class="tactile-input" placeholder="+62 812-xxxx-xxxx" />
+              </div>
+              <div>
+                <label class="field-label" for="f-location">Domisili (Kota, Provinsi)</label>
+                <input id="f-location" type="text" class="tactile-input" placeholder="Jakarta, Indonesia" />
+              </div>
+              <div>
+                <label class="field-label" for="f-linkedin">LinkedIn URL</label>
+                <input id="f-linkedin" type="text" class="tactile-input" placeholder="linkedin.com/in/username" />
+              </div>
+              <div class="field-span-2">
+                <label class="field-label" for="f-website">GitHub / Portofolio / Website</label>
+                <input id="f-website" type="text" class="tactile-input" placeholder="github.com/username atau domain portofolio" />
+              </div>
+            </div>
+          </div>
+
+          <div class="card-3d">
+            <div class="card-header-row">
+              <div>
+                <h2 class="section-heading">Foto Profil (Opsional)</h2>
+                <p class="helper-caption">Aktifkan untuk lamaran domestik/kreatif; matikan untuk standar Harvard ATS global.</p>
+              </div>
+              <label class="toggle-pill">
+                <input type="checkbox" id="f-show-photo" />
+                <span>Tampilkan Foto</span>
+              </label>
+            </div>
+            <div class="photo-controls">
+              <label class="btn-tactile btn-sm file-btn-label">
+                Pilih Foto (JPG/PNG)
+                <input type="file" id="f-photo-file" accept="image/png,image/jpeg,image/webp" hidden />
+              </label>
+              <button type="button" id="btn-clear-photo" class="btn-tactile btn-sm btn-danger-ghost">Hapus Foto</button>
+              <span id="photo-status" class="helper-caption">Belum ada foto diunggah.</span>
+            </div>
+          </div>
+
+          <div class="card-3d">
+            <div class="card-header-row">
+              <h2 class="section-heading">Ringkasan Profesional</h2>
+              <span id="summary-counter" class="char-badge">0 kar</span>
+            </div>
+            <textarea id="f-summary" rows="4" class="tactile-textarea" placeholder="Tulis 3–4 kalimat tajam tentang pengalaman inti, keahlian utama, dan hasil terukur terbesar Anda…"></textarea>
+          </div>
+        </div>
+
+        <!-- TAB 2: EXPERIENCE -->
+        <div class="tab-panel" id="panel-experience" role="tabpanel">
+          <div class="panel-toolbar">
+            <div>
+              <h2 class="section-heading">Pengalaman Kerja</h2>
+              <p class="helper-caption">Klik tombol <strong>⚡ Pertajam Kalimat</strong> di tiap poin untuk mengubah kalimat pasif menjadi kalimat aksi profesional.</p>
+            </div>
+            <button type="button" id="btn-add-exp" class="btn-tactile btn-sm btn-accent">+ Tambah Pengalaman</button>
+          </div>
+          <div id="experience-list" class="stack-list"></div>
+        </div>
+
+        <!-- TAB 3: EDUCATION & PROJECTS -->
+        <div class="tab-panel" id="panel-eduproj" role="tabpanel">
+          <div class="panel-toolbar">
+            <h2 class="section-heading">Riwayat Pendidikan</h2>
+            <button type="button" id="btn-add-edu" class="btn-tactile btn-sm btn-accent">+ Tambah Pendidikan</button>
+          </div>
+          <div id="education-list" class="stack-list"></div>
+
+          <hr class="section-divider" />
+
+          <div class="panel-toolbar">
+            <div>
+              <h2 class="section-heading">Proyek Pilihan / Portofolio</h2>
+              <p class="helper-caption">Sangat efektif untuk engineer, kreator, maupun fresh graduate.</p>
+            </div>
+            <button type="button" id="btn-add-proj" class="btn-tactile btn-sm btn-accent">+ Tambah Proyek</button>
+          </div>
+          <div id="project-list" class="stack-list"></div>
+        </div>
+
+        <!-- TAB 4: SKILLS & CERTIFICATIONS -->
+        <div class="tab-panel" id="panel-skills" role="tabpanel">
+          <div class="panel-toolbar">
+            <div>
+              <h2 class="section-heading">Kategori Keahlian (Skills)</h2>
+              <p class="helper-caption">Pisahkan skill dengan tanda koma (mis: <code>Node.js, PostgreSQL, Docker</code>).</p>
+            </div>
+            <button type="button" id="btn-add-skill" class="btn-tactile btn-sm btn-accent">+ Kategori Skill</button>
+          </div>
+          <div id="skill-list" class="stack-list"></div>
+
+          <hr class="section-divider" />
+
+          <div class="panel-toolbar">
+            <h2 class="section-heading">Sertifikasi &amp; Pelatihan</h2>
+            <button type="button" id="btn-add-cert" class="btn-tactile btn-sm btn-accent">+ Tambah Sertifikat</button>
+          </div>
+          <div id="cert-list" class="stack-list"></div>
+        </div>
+
+        <!-- TAB 5: ATS AUDIT & JOB DESCRIPTION MATCHER -->
+        <div class="tab-panel" id="panel-ats" role="tabpanel">
+          <div class="card-3d">
+            <div class="card-header-row">
+              <div>
+                <h2 class="section-heading">Pencocok Lowongan Kerja (Job Description Matcher)</h2>
+                <p class="helper-caption">Tempel syarat lowongan kerja untuk membandingkan kata kunci secara otomatis.</p>
+              </div>
+              <button type="button" id="btn-print-ats-report" class="btn-tactile btn-sm">Cetak Laporan ATS</button>
+            </div>
+            <textarea id="f-job-desc" rows="4" class="tactile-textarea" placeholder="Tempel deskripsi lowongan kerja (Job Description / Kualifikasi) di sini untuk mengecek kata kunci yang sudah cocok dan yang belum ada di CV Anda…"></textarea>
+            <div id="jd-keywords-box" class="jd-keywords-wrap" hidden>
+              <div>
+                <div class="kw-group-title">Kata Kunci Sudah Masuk di CV</div>
+                <div id="jd-matched-list" class="chip-row"></div>
+              </div>
+              <div>
+                <div class="kw-group-title">Belum Ada di CV (Klik untuk tambahkan ke Skill jika relevan)</div>
+                <div id="jd-missing-list" class="chip-row"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-3d">
+            <h2 class="section-heading">Rincian Skor 4 Pilar ATS</h2>
+            <div id="ats-breakdown-bars" class="breakdown-list"></div>
+          </div>
+
+          <div class="card-3d">
+            <h2 class="section-heading">Rekomendasi Perbaikan Prioritas</h2>
+            <ul id="ats-findings-list" class="findings-list"></ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- MANDATORY STUDIO FOOTER CREDIT -->
+      <footer class="dock-footer">
+        <span>CV Builder Pro v1.0 · Penyimpanan Otomatis Lokal &amp; Server</span>
+        <strong>Developed by Muhammad Ma'mun, S.Sos</strong>
+      </footer>
+    </section>
+
+    <!-- RIGHT PANE: DESIGN CONTROLS + REAL A4 PAPER STAGE -->
+    <section class="preview-stage-pane" id="pane-preview" aria-label="Pratinjau Kertas A4 Live">
+      <!-- DESIGN CONTROL RIBBON -->
+      <div class="design-ribbon">
+        <div class="ribbon-group">
+          <span class="ribbon-label">Template</span>
+          <div class="segmented-tactile" id="template-Segment">
+            <button type="button" class="seg-btn active" data-template="harvard">Harvard ATS</button>
+            <button type="button" class="seg-btn" data-template="executive">Executive</button>
+            <button type="button" class="seg-btn" data-template="tech">Tech Compact</button>
+            <button type="button" class="seg-btn" data-template="sidebar">Sidebar Pro</button>
+          </div>
+        </div>
+
+        <div class="ribbon-group">
+          <span class="ribbon-label">Bahasa Label</span>
+          <div class="segmented-tactile">
+            <button type="button" class="seg-btn active" data-lang="id">ID</button>
+            <button type="button" class="seg-btn" data-lang="en">EN</button>
+          </div>
+        </div>
+
+        <div class="ribbon-group">
+          <span class="ribbon-label">Tipografi</span>
+          <select id="ctrl-font" class="tactile-select select-compact" aria-label="Pilih Tipografi">
+            <option value="sans">Modern Sans</option>
+            <option value="serif">Editorial Serif</option>
+            <option value="mono">Engineering Mono</option>
+          </select>
+        </div>
+
+        <div class="ribbon-group">
+          <span class="ribbon-label">Kerapatan</span>
+          <select id="ctrl-density" class="tactile-select select-compact" aria-label="Pilih Kerapatan">
+            <option value="compact">Padat (1 Hlm Maks)</option>
+            <option value="balanced" selected>Seimbang</option>
+            <option value="airy">Lega</option>
+          </select>
+        </div>
+
+        <div class="ribbon-group">
+          <span class="ribbon-label">Aksen</span>
+          <div class="swatch-row">
+            <button type="button" class="color-dot" data-accent="#1d4ed8" style="background:#1d4ed8" title="Biru Korporat"></button>
+            <button type="button" class="color-dot" data-accent="#0f766e" style="background:#0f766e" title="Hijau Zamrud"></button>
+            <button type="button" class="color-dot" data-accent="#111827" style="background:#111827" title="Monokrom Hitam"></button>
+            <button type="button" class="color-dot" data-accent="#7c3aed" style="background:#7c3aed" title="Ungu Kreatif"></button>
+            <button type="button" class="color-dot" data-accent="#b91c1c" style="background:#b91c1c" title="Merah Eksekutif"></button>
+            <input type="color" id="ctrl-custom-color" value="#1d4ed8" class="custom-color-input" title="Pilih warna kustom" />
+          </div>
+        </div>
+
+        <div class="ribbon-group ml-auto">
+          <span class="ribbon-label">Zoom</span>
+          <select id="ctrl-zoom" class="tactile-select select-compact" aria-label="Zoom Kertas">
+            <option value="fit" selected>Otomatis Pas</option>
+            <option value="0.75">75%</option>
+            <option value="0.9">90%</option>
+            <option value="1">100%</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- DRAFTING DESK VIEWPORT -->
+      <div class="paper-viewport" id="paper-viewport">
+        <div class="paper-scale-shell" id="paper-scale-shell">
+          <article id="a4-sheet" class="a4-sheet tpl-harvard font-sans density-balanced" aria-label="Dokumen CV A4"></article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- DEDICATED PRINT ROOT ( cleanly swaps between CV sheet & ATS Audit Report when printing ) -->
+  <section id="print-ats-report" class="print-only-ats" aria-hidden="true"></section>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="toast no-print" role="status" aria-live="polite" hidden></div>
+
+  <script src="/vendor/atsEngine.js"></script>
+  <script src="/vendor/presets.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
