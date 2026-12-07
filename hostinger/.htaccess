@@ -1,0 +1,9 @@
+Options -Indexes
+RewriteEngine On
+
+RewriteRule ^(data(/|$)|seed\.json$) - [F,L]
+
+RewriteCond %{REQUEST_URI} ^/api(/|$)
+RewriteRule ^api/?(.*)$ api.php?route=$1 [QSA,L]
+
+RewriteRule ^$ index.html [L]

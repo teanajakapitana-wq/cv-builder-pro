@@ -1,0 +1,121 @@
+[
+  {
+    "id": "cv_default_01",
+    "updatedAt": "2026-12-07T13:45:39.296Z",
+    "cv": {
+      "title": "CV Full-Stack Engineer (ID)",
+      "settings": {
+        "template": "harvard",
+        "lang": "id",
+        "accent": "#1d4ed8",
+        "font": "sans",
+        "density": "balanced"
+      },
+      "basics": {
+        "fullName": "Raka Pratama Wijaya",
+        "headline": "Senior Full-Stack Engineer · Node.js, TypeScript & Cloud Architecture",
+        "email": "raka.wijaya@email.id",
+        "phone": "+62 812-8890-4421",
+        "location": "Jakarta Selatan, DKI Jakarta",
+        "linkedin": "linkedin.com/in/rakapratama",
+        "website": "github.com/rakapratama",
+        "photoDataUrl": "",
+        "showPhoto": false,
+        "summary": "Full-Stack Software Engineer dengan pengalaman 5+ tahun membangun aplikasi web berkinerja tinggi, API pembayaran real-time, dan otomasi operasional. Terbukti memangkas latensi transaksi hingga 46% serta memimpin migrasi sistem monorepo untuk lebih dari 180.000 pengguna aktif bulanan."
+      },
+      "experience": [
+        {
+          "role": "Lead Full-Stack Developer",
+          "company": "PT Nusantara Finansial Digital",
+          "location": "Jakarta",
+          "period": "Jan 2024 – Sekarang",
+          "highlights": [
+            "Merancang ulang layanan settlement QRIS & webhook menggunakan Node.js dan PostgreSQL sehingga menurunkan latensi p95 dari 410 ms menjadi 195 ms (52% lebih cepat).",
+            "Memimpin tim beranggotakan 6 engineer meluncurkan dashboard rekonsiliasi otomatis yang menghemat 28 jam kerja manual tim finance setiap minggu.",
+            "Mengimplementasikan idempotency key, validasi HMAC, dan rate limiting yang menjaga uptime layanan di angka 99,97%."
+          ]
+        },
+        {
+          "role": "Software Engineer",
+          "company": "Karya Kreasi Teknologi",
+          "location": "Bandung",
+          "period": "Mar 2021 – Des 2023",
+          "highlights": [
+            "Mengembangkan modul multi-tenant SaaS manajemen inventori untuk 320+ UMKM dengan React, TypeScript, dan REST API.",
+            "Mengoptimalkan query pelaporan bulanan dan indexing database yang mempercepat ekspor laporan dari 14 detik menjadi 1,8 detik.",
+            "Membangun pipeline CI/CD GitHub Actions dengan cakupan pengujian otomatis 84% sebelum rilis produksi."
+          ]
+        }
+      ],
+      "education": [
+        {
+          "degree": "S1 Teknik Informatika",
+          "school": "Institut Teknologi Bandung",
+          "period": "2016 – 2020",
+          "gpa": "IPK 3,78 / 4,00",
+          "notes": "Fokus Sistem Terdistribusi & Rekayasa Perangkat Lunak"
+        }
+      ],
+      "projects": [
+        {
+          "name": "PayGuard Webhook Monitor",
+          "stack": "Node.js, SQLite, Tailwind CSS",
+          "link": "github.com/rakapratama/payguard",
+          "description": "Membangun engine pemantau antrean webhook real-time dengan auto-retry eksponensial yang diadopsi oleh 450+ developer open-source."
+        },
+        {
+          "name": "DocuScan OCR Pipeline",
+          "stack": "Python, FastAPI, Docker",
+          "link": "github.com/rakapratama/docuscan",
+          "description": "Mengotomasi ekstraksi data invoice PDF ke format JSON terstruktur dengan akurasi 96,4%."
+        }
+      ],
+      "skills": [
+        {
+          "category": "Backend & Database",
+          "items": [
+            "Node.js",
+            "TypeScript",
+            "Python",
+            "PostgreSQL",
+            "SQLite",
+            "Redis",
+            "REST API"
+          ]
+        },
+        {
+          "category": "Frontend & UI",
+          "items": [
+            "React",
+            "Next.js",
+            "HTML5",
+            "CSS3 / Tailwind",
+            "Responsive Design"
+          ]
+        },
+        {
+          "category": "DevOps & Cloud",
+          "items": [
+            "Docker",
+            "GitHub Actions",
+            "Cloudflare Workers",
+            "Linux Server",
+            "Git"
+          ]
+        }
+      ],
+      "certifications": [
+        {
+          "name": "AWS Certified Solutions Architect – Associate",
+          "issuer": "Amazon Web Services",
+          "year": "2024"
+        },
+        {
+          "name": "Back-End Developer Expert",
+          "issuer": "Dicoding Indonesia",
+          "year": "2023"
+        }
+      ]
+    }
+  }
+]
