@@ -243,7 +243,7 @@ function createServer() {
 
 if (require.main === module) {
   const port = Number(process.env.PORT) || 3456;
-  const host = process.env.HOST || '127.0.0.1';
+  const host = process.env.HOST || '0.0.0.0';
   const server = createServer();
   server.listen(port, host, () => {
     console.log(`CV Builder Pro aktif di http://${host}:${port}`);

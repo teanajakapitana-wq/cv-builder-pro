@@ -5,25 +5,25 @@
 
 :root,
 [data-studio-theme="dark"] {
-  --bg-desk: #0d1117;
-  --bg-panel: #151b24;
-  --bg-card: #1b2330;
-  --bg-card-inner: #111720;
-  --bg-input: #0e141c;
-  --border-outer: #2a3547;
-  --border-rim: rgba(255, 255, 255, 0.08);
-  --shadow-3d: 0 10px 26px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
-  --btn-bg: linear-gradient(180deg, #273244 0%, #1c2533 100%);
-  --btn-edge: #0c1017;
-  --text-main: #eef2f8;
-  --text-muted: #93a1b5;
-  --brand-primary: #3b82f6;
-  --brand-primary-top: #60a5fa;
-  --brand-primary-edge: #1d4ed8;
+  --bg-desk: #070b15;
+  --bg-panel: #0f172a;
+  --bg-card: #142037;
+  --bg-card-inner: #0b1324;
+  --bg-input: #08101e;
+  --border-outer: rgba(148, 163, 184, 0.22);
+  --border-rim: rgba(255, 255, 255, 0.13);
+  --shadow-3d: 0 5px 0 #040811, 0 16px 34px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  --btn-bg: linear-gradient(180deg, #22324f 0%, #152036 100%);
+  --btn-edge: #060b14;
+  --text-main: #f1f5f9;
+  --text-muted: #94a3b8;
+  --brand-primary: #06b6d4;
+  --brand-primary-top: #22d3ee;
+  --brand-primary-edge: #0e7490;
   --status-ok: #10b981;
   --status-warn: #f59e0b;
   --status-err: #ef4444;
-  --dot-grid: rgba(148, 163, 184, 0.14);
+  --dot-grid: rgba(56, 189, 248, 0.16);
 }
 
 [data-studio-theme="light"] {
@@ -59,9 +59,12 @@ body {
   margin: 0;
   padding: 0;
   height: 100dvh;
-  background: var(--bg-desk);
+  background:
+    radial-gradient(circle at 12% 0%, rgba(34, 211, 238, 0.14), transparent 40%),
+    radial-gradient(circle at 88% 8%, rgba(139, 92, 246, 0.14), transparent 38%),
+    var(--bg-desk);
   color: var(--text-main);
-  font-family: 'Segoe UI', Inter, system-ui, -apple-system, sans-serif;
+  font-family: "DM Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
   font-size: 14px;
   -webkit-font-smoothing: antialiased;
 }
@@ -87,12 +90,17 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 10px 16px;
-  padding: 10px 16px;
-  background: var(--bg-panel);
+  padding: 11px 18px;
+  background: linear-gradient(180deg, #16233b 0%, #0d1526 100%);
   border-bottom: 1px solid var(--border-outer);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 5px 0 #040811, 0 12px 26px rgba(0, 0, 0, 0.45);
   position: relative;
   z-index: 20;
+}
+
+[data-studio-theme="light"] .topbar {
+  background: linear-gradient(180deg, #ffffff 0%, #eef3fa 100%);
+  box-shadow: inset 0 1px 0 #ffffff, 0 4px 0 #cbd5e1, 0 10px 22px rgba(15, 23, 42, 0.08);
 }
 
 .brand-group {
@@ -123,7 +131,8 @@ body {
 
 .brand-title {
   margin: 0;
-  font-size: 16px;
+  font-family: "Space Grotesk", "Segoe UI", sans-serif;
+  font-size: 17px;
   font-weight: 700;
   letter-spacing: -0.01em;
 }
@@ -217,9 +226,10 @@ body {
 
 .btn-primary {
   background: linear-gradient(180deg, var(--brand-primary-top) 0%, var(--brand-primary) 100%);
-  color: #ffffff;
+  color: #031520;
+  font-weight: 700;
   border-color: var(--brand-primary-edge);
-  box-shadow: 0 3px 0 var(--brand-primary-edge), 0 6px 16px rgba(37, 99, 235, 0.3);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 4px 0 var(--brand-primary-edge), 0 8px 18px rgba(34, 211, 238, 0.3);
 }
 
 .btn-accent {
