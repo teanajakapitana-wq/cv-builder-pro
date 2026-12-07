@@ -241,13 +241,23 @@ function createServer() {
   });
 }
 
+const defaultServer = createServer();
+function appHandler(req, res) {
+  defaultServer.emit('request', req, res);
+}
+appHandler.createServer = createServer;
+
 if (require.main === module) {
-  const port = Number(process.env.PORT) || 3456;
-  const host = process.env.HOST || '0.0.0.0';
-  const server = createServer();
-  server.listen(port, host, () => {
-    console.log(`CV Builder Pro aktif di http://${host}:${port}`);
-  });
+  const portOrSocket = process.env.PORT || 3456;
+  if (process.env.HOST && /^\d+$/.test(String(portOrSocket))) {
+    defaultServer.listen(Number(portOrSocket), process.env.HOST, () => {
+      console.log(`CV Builder Pro aktif di http://${process.env.HOST}:${portOrSocket}`);
+    });
+  } else {
+    defaultServer.listen(portOrSocket, () => {
+      console.log(`CV Builder Pro aktif di ${portOrSocket}`);
+    });
+  }
 }
 
-module.exports = { createServer };
+module.exports = appHandler;
